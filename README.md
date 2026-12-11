@@ -77,7 +77,7 @@ The app also handles a file with the Income column completely missing: I tested 
 
 **Did the AI identify the busy times correctly, or did it hallucinate?**
 
-When I checked the hourly counts, every hour of the day had **43 or 44 transactions**, including 3 a.m. The timestamps go up by exactly one hour per row, all day and all night, for 43 days. Real coffee shops are slammed at 8 a.m. and dead at 3 a.m., so these timestamps are basically a row counter, not real foot traffic. Any "peak hour" pulled from this data would be made up.
+The AI did not make up a peak hour. It flagged that traffic was flat, and I confirmed it by checking the hourly counts myself. When I checked the hourly counts, every hour of the day had **43 or 44 transactions**, including 3 a.m. The timestamps go up by exactly one hour per row, all day and all night, for 43 days. Real coffee shops are slammed at 8 a.m. and dead at 3 a.m., so these timestamps are basically a row counter, not real foot traffic. Any "peak hour" pulled from this data would be made up.
 
 So I changed the logic. LIP measures how much traffic varies from hour to hour (here it's only 0.8%). If the traffic is that flat, LIP shows a warning on the heatmap and **won't recommend changing store hours**. Instead it recommends fixing the register clock first. If someone loads a file with real traffic patterns, it will name the actual peak hour and store.
 
