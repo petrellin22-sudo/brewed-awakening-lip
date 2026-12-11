@@ -81,7 +81,7 @@ The AI did not make up a peak hour. It flagged that traffic was flat, and I conf
 
 So I changed the logic. LIP measures how much traffic varies from hour to hour (here it's only 0.8%). If the traffic is that flat, LIP shows a warning on the heatmap and **won't recommend changing store hours**. Instead it recommends fixing the register clock first. If someone loads a file with real traffic patterns, it will name the actual peak hour and store.
 
-I also caught two other things the AI didn't flag at first:
+I also caught two other problems in the data:
 
 - The file is called "6 month" transaction log, but it only covers **Jan 1 to Feb 13, 2024 (43 days)**, about 6 weeks.
 - One transaction per hour across 5 stores is way too low for a real chain, so this looks like a sample or test extract, not the full sales history. (The case says five locations, but the data only has four: Campus, Downtown, Mall and Suburbs.)
